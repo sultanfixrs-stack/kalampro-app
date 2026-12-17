@@ -1,0 +1,62 @@
+{
+  "app": "KalamPro",
+  "pricing": {
+    "monthly_idr": 15000,
+    "yearly_idr": 99000,
+    "trial_days": 7
+  },
+  "target_vocab_count": 400,
+  "target_sentence_count": 800,
+  "items": [
+    {
+      "id": "001",
+      "verb": "بَحَثَ",
+      "preposition": "عَنْ",
+      "display": "بَحَثَ + عَنْ",
+      "meaning_id": "mencari (sesuatu)",
+      "is_pro": false,
+      "sentence_ar": "بَحَثْتُ عَنِ الْكِتَابِ فِي الْمَكْتَبَةِ",
+      "sentence_id": "Saya mencari buku itu di perpustakaan."
+    },
+    {
+      "id": "002",
+      "verb": "ذَهَبَ",
+      "preposition": "إِلَى",
+      "display": "ذَهَبَ + إِلَى",
+      "meaning_id": "pergi ke",
+      "is_pro": false,
+      "sentence_ar": "ذَهَبَ أَحْمَدُ إِلَى الْمَدْرَسَةِ صَبَاحًا",
+      "sentence_id": "Ahmad pergi ke sekolah pada pagi hari."
+    },
+    {
+      "id": "003",
+      "verb": "نَظَرَ",
+      "preposition": "إِلَى",
+      "display": "نَظَرَ + إِلَى",
+      "meaning_id": "memandang / melihat ke",
+      "is_pro": false,
+      "sentence_ar": "نَظَرَتِ الطَّالِبَةُ إِلَى السَّبُّورَةِ",
+      "sentence_id": "Siswi itu memandang ke papan tulis."
+    },
+    {
+      "id": "004",
+      "verb": "شَعَرَ",
+      "preposition": "بِـ",
+      "display": "شَعَرَ + بِـ",
+      "meaning_id": "merasakan (sesuatu)",
+      "is_pro": true,
+      "sentence_ar": "شَعَرْتُ بِالسَّعَادَةِ عِنْدَ نَجَاحِ الِامْتِحَانِ",
+      "sentence_id": "Saya merasa bahagia saat lulus ujian."
+    },
+    {
+      "id": "005",
+      "verb": "رَغِبَ",
+      "preposition": "فِي",
+      "display": "رَغِبَ + فِي",
+      "meaning_id": "menginginkan / berminat pada",
+      "is_pro": true,
+      "sentence_ar": "نَرْغَبُ فِي تَعَلُّمِ اللُّغَةِ الْعَرَبِيَّةِ",
+      "sentence_id": "Kami berkeinginan mempelajari bahasa Arab."
+    }
+  ]
+}

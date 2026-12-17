@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KalamPro</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .header {
+      background: #0f766e;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .header h1 { margin: 0 0 6px; font-size: 20px; }
+    .header p { margin: 0; font-size: 13px; opacity: 0.95; }
+    .plans {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .plan {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .plan .price { font-size: 16px; font-weight: 700; color: #0f766e; margin: 4px 0; }
+    .plan .trial { font-size: 12px; color: #475569; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge-free { background: #e2e8f0; color: #1e293b; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .badge-pro { background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .ar { font-size: 24px; line-height: 1.7; direction: rtl; text-align: right; margin: 10px 0; font-weight: 600; }
+    .id-text { font-size: 14px; color: #334155; margin-bottom: 10px; }
+    button {
+      background: #0f766e;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:active { opacity: 0.85; }
+    #status { font-size: 12px; color: #475569; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>KalamPro</h1>
+    <p>Kosakata &amp; kalimat Arab kontekstual (target 400+ kosakata / 800+ kalimat)</p>
+  </div>
+
+  <div class="plans">
+    <div class="plan">
+      <div><strong>Bulanan</strong></div>
+      <div class="price">Rp 15.000/bln</div>
+      <div class="trial">Gratis uji coba 7 hari</div>
+    </div>
+    <div class="plan">
+      <div><strong>Tahunan</strong></div>
+      <div class="price">Rp 99.000/thn</div>
+      <div class="trial">Gratis uji coba 7 hari</div>
+    </div>
+  </div>
+
+  <div id="status">Memuat data kosakata...</div>
+  <div id="list"></div>
+
+  <script>
+    let audioCtx = null;
+
+    function playFallbackTone() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.25);
+      } catch (_) {}
+    }
+
+    function speakArabic(text) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "ar-SA";
+        utter.rate = 0.9;
+        utter.onerror = () => playFallbackTone();
+        window.speechSynthesis.speak(utter);
+      } else {
+        playFallbackTone();
+      }
+    }
+
+    fetch("../data/kosakata_seed.json")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("status").textContent =
+          "Total item awal: " + data.items.length + " | Uji coba gratis: " + data.pricing.trial_days + " hari";
+        const container = document.getElementById("list");
+        container.innerHTML = data.items.map(item => {
+          const badge = item.is_pro
+            ? '<span class="badge-pro">PRO</span>'
+            : '<span class="badge-free">GRATIS</span>';
+          const escapedAr = item.sentence_ar.replace(/'/g, "\\'");
+          return 
+            <div class="card">
+              <div class="top-row">
+                <strong> ()</strong>
+                
+              </div>
+              <div class="ar"></div>
+              <div class="id-text"></div>
+              <button onclick="speakArabic('')">Putar Audio</button>
+            </div>
+          ;
+        }).join("");
+      })
+      .catch(() => {
+        document.getElementById("status").textContent = "Gagal memuat kosakata_seed.json.";
+      });
+  </script>
+</body>
+</html>
